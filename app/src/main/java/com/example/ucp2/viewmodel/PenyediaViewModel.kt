@@ -17,5 +17,9 @@ object PenyediaViewModel {
             val c = aplikasiTernakKU().container
             HomeViewModel(c.repositoryDataHewan, c.repositoryAuth)
         }
+        initializer {
+            val c = aplikasiTernakKU().container
+            EntryViewModel(c.repositoryDataHewan, c.repositoryAuth)
+        }
     }
 }

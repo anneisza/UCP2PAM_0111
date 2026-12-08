@@ -52,4 +52,11 @@
     <string name="msg_error_jaringan">Gagal terhubung ke server</string>
     <string name="msg_sukses_simpan">Data berhasil disimpan</string>
     <string name="msg_sukses_hapus">Data berhasil dihapus</string>
+
+    <string name="hint_nama">Contoh: Kambing Hitam</string>
+    <string name="hint_jenis">Contoh: Kambing</string>
+    <string name="hint_harga">Contoh: 45000000</string>
+    <string name="hint_tanggal">Pilih tanggal (opsional)</string>
+    <string name="msg_harga_invalid">Harga harus berupa angka</string>
+    <string name="btn_pilih_tanggal">Pilih</string>
 </resources>
