@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ucp2.uicontroller.route.*
+import com.example.ucp2.view.HalamanHome
 import com.example.ucp2.view.HalamanLogin
 import com.example.ucp2.view.HalamanRegister
 
@@ -36,7 +37,16 @@ fun PetaNavigasi(
             )
         }
         composable(DestinasiHome.route) {
-            // placeholder, ganti HalamanHome nanti
+            HalamanHome(
+                onTambah = { /* nanti: navController.navigate(DestinasiEntry.route) */ },
+                onDetail = { id -> /* nanti: navigate ke Detail */ },
+                onKeLogin = {
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("Login berhasil")
             }

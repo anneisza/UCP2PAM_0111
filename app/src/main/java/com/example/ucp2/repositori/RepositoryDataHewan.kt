@@ -1,4 +1,4 @@
-package com.example.praktikum8.repositori
+package com.example.ucp2.repositori
 
 import com.example.ucp2.apiservice.ServiceApiHewan
 import com.example.ucp2.modeldata.*

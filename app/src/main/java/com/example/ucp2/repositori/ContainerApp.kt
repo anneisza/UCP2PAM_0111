@@ -1,7 +1,6 @@
 package com.example.ucp2.repositori
 
 import android.content.Context
-import com.example.praktikum8.repositori.RepositoryDataHewan
 import com.example.ucp2.apiservice.ServiceApiAuth
 import com.example.ucp2.apiservice.ServiceApiHewan
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -19,7 +18,7 @@ interface ContainerApp {
 
 class DefaultContainerApp(context: Context) : ContainerApp {
     // emulator: 10.0.2.2. HP fisik: ganti IP laptop, contoh 192.168.x.x
-    private val baseurl = "http://10.0.2.2:3000/api/v1/"
+    private val baseurl = "http://10.18.32.8:3000/api/v1/"
 
     override val tokenManager = TokenManager(context)
 

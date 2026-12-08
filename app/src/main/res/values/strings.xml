@@ -36,6 +36,10 @@
     <string name="btn_hapus">Hapus</string>
     <string name="btn_batal">Batal</string>
     <string name="btn_kembali">Kembali</string>
+    <string name="desc_refresh">Muat ulang</string>
+    <string name="btn_coba_lagi">Coba lagi</string>
+    <string name="desc_logout">Keluar</string>
+    <string name="desc_tambah">Tambah hewan</string>
 
     <!-- Dialog dan pesan -->
     <string name="dialog_hapus_title">Hapus data?</string>
