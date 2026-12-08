@@ -1,3 +1,18 @@
 <resources>
-    <string name="app_name">ucp2</string>
+    <string name="app_name">TernakKU</string>
+
+    <!-- Auth -->
+    <string name="login_title">Masuk</string>
+    <string name="register_title">Daftar</string>
+    <string name="label_username">Username</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="hint_username">Masukkan username</string>
+    <string name="hint_email">Masukkan email</string>
+    <string name="hint_password">Masukkan password</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="link_to_register">Belum punya akun? Daftar</string>
+    <string name="link_to_login">Sudah punya akun? Masuk</string>
+    <string name="btn_logout">Keluar</string>
 </resources>
