@@ -26,5 +26,9 @@ object PenyediaViewModel {
             val c = aplikasiTernakKU().container
             DetailViewModel(this.createSavedStateHandle(), c.repositoryDataHewan, c.repositoryAuth)
         }
+        initializer {
+            val c = aplikasiTernakKU().container
+            EditViewModel(this.createSavedStateHandle(), c.repositoryDataHewan, c.repositoryAuth)
+        }
     }
 }

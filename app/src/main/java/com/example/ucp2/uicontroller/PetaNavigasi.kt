@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ucp2.uicontroller.route.*
 import com.example.ucp2.view.HalamanDetail
+import com.example.ucp2.view.HalamanEdit
 import com.example.ucp2.view.HalamanEntry
 import com.example.ucp2.view.HalamanHome
 import com.example.ucp2.view.HalamanLogin
@@ -51,7 +52,19 @@ fun PetaNavigasi(
         ) {
             HalamanDetail(
                 onKembali = { navController.popBackStack() },
-                onEdit = { id -> /* nanti: navigate ke Edit */ },
+                onEdit = { id -> navController.navigate(DestinasiEdit.buatRoute(id)) },
+                onKeLogin = {
+                    navController.navigate(DestinasiLogin.route) { popUpTo(0) { inclusive = true } }
+                }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.ID_ARG) { type = NavType.IntType })
+        ) {
+            HalamanEdit(
+                onKembali = { navController.popBackStack() },
+                onBerhasil = { navController.popBackStack() },
                 onKeLogin = {
                     navController.navigate(DestinasiLogin.route) { popUpTo(0) { inclusive = true } }
                 }
