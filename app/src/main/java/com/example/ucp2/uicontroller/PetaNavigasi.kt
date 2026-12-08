@@ -1,15 +1,14 @@
 package com.example.ucp2.uicontroller
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.ucp2.uicontroller.route.*
+import com.example.ucp2.view.HalamanDetail
 import com.example.ucp2.view.HalamanEntry
 import com.example.ucp2.view.HalamanHome
 import com.example.ucp2.view.HalamanLogin
@@ -39,24 +38,20 @@ fun PetaNavigasi(
         }
         composable(DestinasiHome.route) {
             HalamanHome(
-                onTambah = { /* nanti: navController.navigate(DestinasiEntry.route) */ },
-                onDetail = { id -> /* nanti: navigate ke Detail */ },
+                onTambah = { navController.navigate(DestinasiEntry.route) },
+                onDetail = { id -> navController.navigate(DestinasiDetail.buatRoute(id)) },
                 onKeLogin = {
-                    navController.navigate(DestinasiLogin.route) {
-                        popUpTo(0) { inclusive = true }
-                    }
+                    navController.navigate(DestinasiLogin.route) { popUpTo(0) { inclusive = true } }
                 }
             )
-
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Login berhasil")
-            }
         }
-
-        composable(DestinasiHome.route) {
-            HalamanHome(
-                onTambah = { navController.navigate(DestinasiEntry.route) },
-                onDetail = { /* nanti */ },
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.ID_ARG) { type = NavType.IntType })
+        ) {
+            HalamanDetail(
+                onKembali = { navController.popBackStack() },
+                onEdit = { id -> /* nanti: navigate ke Edit */ },
                 onKeLogin = {
                     navController.navigate(DestinasiLogin.route) { popUpTo(0) { inclusive = true } }
                 }

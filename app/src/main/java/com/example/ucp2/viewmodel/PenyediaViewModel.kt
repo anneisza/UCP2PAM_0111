@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.ucp2.AplikasiTernakKU
+import androidx.lifecycle.createSavedStateHandle
 
 fun CreationExtras.aplikasiTernakKU(): AplikasiTernakKU =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiTernakKU
@@ -20,6 +21,10 @@ object PenyediaViewModel {
         initializer {
             val c = aplikasiTernakKU().container
             EntryViewModel(c.repositoryDataHewan, c.repositoryAuth)
+        }
+        initializer {
+            val c = aplikasiTernakKU().container
+            DetailViewModel(this.createSavedStateHandle(), c.repositoryDataHewan, c.repositoryAuth)
         }
     }
 }

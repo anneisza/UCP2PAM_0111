@@ -40,6 +40,9 @@
     <string name="btn_coba_lagi">Coba lagi</string>
     <string name="desc_logout">Keluar</string>
     <string name="desc_tambah">Tambah hewan</string>
+    <string name="desc_edit">Edit hewan</string>
+    <string name="desc_hapus">Hapus hewan</string>
+    <string name="label_kosong">-</string>
 
     <!-- Dialog dan pesan -->
     <string name="dialog_hapus_title">Hapus data?</string>
