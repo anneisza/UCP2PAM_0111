@@ -29,4 +29,23 @@
     <string name="status_tersedia">Tersedia</string>
     <string name="status_terjual">Terjual</string>
     <string name="hint_search">Cari hewan</string>
+
+    <!-- Tombol umum -->
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_ubah">Ubah</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_batal">Batal</string>
+    <string name="btn_kembali">Kembali</string>
+
+    <!-- Dialog dan pesan -->
+    <string name="dialog_hapus_title">Hapus data?</string>
+    <string name="dialog_hapus_message">Data tidak bisa dikembalikan.</string>
+    <string name="msg_loading">Memuat…</string>
+    <string name="msg_empty">Belum ada data</string>
+    <string name="msg_field_kosong">Field tidak boleh kosong</string>
+    <string name="msg_login_gagal">Username atau password salah</string>
+    <string name="msg_sesi_habis">Sesi berakhir, silakan masuk lagi</string>
+    <string name="msg_error_jaringan">Gagal terhubung ke server</string>
+    <string name="msg_sukses_simpan">Data berhasil disimpan</string>
+    <string name="msg_sukses_hapus">Data berhasil dihapus</string>
 </resources>
