@@ -13,12 +13,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.ucp2.R
+import com.example.ucp2.viewmodel.FormHewanError
 import com.example.ucp2.viewmodel.FormHewanState
+import com.example.ucp2.viewmodel.Validasi
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
-
+import java.util.Calendar
 private fun formatTanggal(millis: Long): String =
     SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
         timeZone = TimeZone.getTimeZone("UTC")
@@ -29,7 +31,8 @@ private fun formatTanggal(millis: Long): String =
 fun FormHewan(
     form: FormHewanState,
     onChange: (FormHewanState) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    errors: FormHewanError = FormHewanError()
 ) {
     var tampilDatePicker by remember { mutableStateOf(false) }
     val spasi = dimensionResource(R.dimen.spacing_field)
@@ -40,6 +43,8 @@ fun FormHewan(
             onValueChange = { onChange(form.copy(nama = it)) },
             label = { Text(stringResource(R.string.label_nama)) },
             placeholder = { Text(stringResource(R.string.hint_nama)) },
+            isError = errors.nama != null,
+            supportingText = errors.nama?.let { { Text(stringResource(it)) } },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -49,6 +54,8 @@ fun FormHewan(
             onValueChange = { onChange(form.copy(jenis = it)) },
             label = { Text(stringResource(R.string.label_jenis)) },
             placeholder = { Text(stringResource(R.string.hint_jenis)) },
+            isError = errors.jenis != null,
+            supportingText = errors.jenis?.let { { Text(stringResource(it)) } },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -59,6 +66,8 @@ fun FormHewan(
             readOnly = true,
             label = { Text(stringResource(R.string.label_tanggal_lahir)) },
             placeholder = { Text(stringResource(R.string.hint_tanggal)) },
+            isError = errors.tanggal != null,
+            supportingText = errors.tanggal?.let { { Text(stringResource(it)) } },
             trailingIcon = {
                 IconButton(onClick = { tampilDatePicker = true }) {
                     Icon(
@@ -75,6 +84,8 @@ fun FormHewan(
             onValueChange = { v -> onChange(form.copy(harga = v.filter { it.isDigit() })) },
             label = { Text(stringResource(R.string.label_harga)) },
             placeholder = { Text(stringResource(R.string.hint_harga)) },
+            isError = errors.harga != null,
+            supportingText = errors.harga?.let { { Text(stringResource(it)) } },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
@@ -97,7 +108,16 @@ fun FormHewan(
     }
 
     if (tampilDatePicker) {
-        val state = rememberDatePickerState()
+        val tahun = Calendar.getInstance().get(Calendar.YEAR)
+        val state = rememberDatePickerState(
+            yearRange = (tahun - 20)..tahun,
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    val t = formatTanggal(utcTimeMillis)
+                    return t <= Validasi.hariIni() && t >= Validasi.duaPuluhTahunLalu()
+                }
+            }
+        )
         DatePickerDialog(
             onDismissRequest = { tampilDatePicker = false },
             confirmButton = {

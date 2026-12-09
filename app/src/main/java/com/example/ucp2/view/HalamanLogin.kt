@@ -43,6 +43,8 @@ fun HalamanLogin(
             onValueChange = viewModel::onEmailChange,
             label = { Text(stringResource(R.string.label_email)) },
             placeholder = { Text(stringResource(R.string.hint_email)) },
+            isError = s.emailError != null,
+            supportingText = s.emailError?.let { { Text(stringResource(it)) } },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth()
@@ -53,15 +55,15 @@ fun HalamanLogin(
             onValueChange = viewModel::onPasswordChange,
             label = { Text(stringResource(R.string.label_password)) },
             placeholder = { Text(stringResource(R.string.hint_password)) },
+            isError = s.passwordError != null,
+            supportingText = s.passwordError?.let { { Text(stringResource(it)) } },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth()
         )
 
-        if (s.fieldKosong) {
-            Text(stringResource(R.string.msg_field_kosong), color = MaterialTheme.colorScheme.error)
-        }
+
         s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
         Spacer(Modifier.height(dimensionResource(R.dimen.spacing_field)))
@@ -79,4 +81,5 @@ fun HalamanLogin(
             Text(stringResource(R.string.link_to_register))
         }
     }
+    if (s.alertValidasi) DialogValidasi(onDismiss = viewModel::tutupAlert)
 }

@@ -41,14 +41,8 @@ fun HalamanEntry(
                 .padding(dimensionResource(R.dimen.padding_screen))
                 .verticalScroll(rememberScrollState())
         ) {
-            FormHewan(form = s.form, onChange = viewModel::onFormChange)
+            FormHewan(form = s.form, onChange = viewModel::onFormChange, errors = s.errors)
 
-            if (s.fieldKosong) {
-                Text(stringResource(R.string.msg_field_kosong), color = MaterialTheme.colorScheme.error)
-            }
-            if (s.hargaInvalid) {
-                Text(stringResource(R.string.msg_harga_invalid), color = MaterialTheme.colorScheme.error)
-            }
             s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
             Spacer(Modifier.height(dimensionResource(R.dimen.spacing_field)))
@@ -64,4 +58,5 @@ fun HalamanEntry(
             }
         }
     }
+    if (s.alertValidasi) DialogValidasi(onDismiss = viewModel::tutupAlert)
 }

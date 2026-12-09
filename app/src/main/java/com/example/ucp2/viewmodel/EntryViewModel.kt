@@ -22,11 +22,11 @@ data class FormHewanState(
 data class EntryUiState(
     val form: FormHewanState = FormHewanState(),
     val isLoading: Boolean = false,
-    val fieldKosong: Boolean = false,
-    val hargaInvalid: Boolean = false,
+    val errors: FormHewanError = FormHewanError(),
     val error: String? = null,
     val berhasil: Boolean = false,
-    val sesiHabis: Boolean = false
+    val sesiHabis: Boolean = false,
+    val alertValidasi: Boolean = false,
 )
 
 class EntryViewModel(
@@ -37,31 +37,24 @@ class EntryViewModel(
         private set
 
     fun onFormChange(form: FormHewanState) {
-        uiState = uiState.copy(
-            form = form,
-            fieldKosong = false,
-            hargaInvalid = false,
-            error = null
-        )
+        val s = uiState
+        uiState = s.copy(form = form, errors = s.errors.bersihkan(s.form, form), error = null)
     }
 
     fun simpan() {
         val f = uiState.form
-        if (f.nama.isBlank() || f.jenis.isBlank() || f.harga.isBlank()) {
-            uiState = uiState.copy(fieldKosong = true)
+        val err = Validasi.form(f)
+        if (err.adaError) {
+            uiState = uiState.copy(errors = err, alertValidasi = true)
             return
         }
-        val harga = f.harga.toIntOrNull()
-        if (harga == null) {
-            uiState = uiState.copy(hargaInvalid = true)
-            return
-        }
+        val harga = f.harga.toInt()
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, error = null)
             val req = HewanRequest(
                 nama = f.nama.trim(),
                 jenis = f.jenis.trim(),
-                tanggalLahir = f.tanggalLahir.ifBlank { null },
+                tanggalLahir = f.tanggalLahir,
                 harga = harga,
                 status = f.status
             )
@@ -77,5 +70,8 @@ class EntryViewModel(
                 }
             }
         }
+    }
+    fun tutupAlert() {
+        uiState = uiState.copy(alertValidasi = false)
     }
 }

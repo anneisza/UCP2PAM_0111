@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ucp2.modeldata.Hewan
+import com.example.ucp2.modeldata.dekode
 import com.example.ucp2.repositori.HasilApi
 import com.example.ucp2.repositori.RepositoryAuth
 import com.example.ucp2.repositori.RepositoryDataHewan
@@ -42,7 +43,7 @@ class HomeViewModel(
             when (val hasil = repoHewan.getAll()) {
                 is HasilApi.Sukses -> uiState = uiState.copy(
                     isLoading = false,
-                    daftar = hasil.data.data.orEmpty()
+                    daftar = hasil.data.data.orEmpty().map { it.dekode() }
                 )
                 is HasilApi.Gagal -> {
                     if (hasil.tokenTidakValid) {

@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ucp2.modeldata.Hewan
+import com.example.ucp2.modeldata.dekode
 import com.example.ucp2.repositori.HasilApi
 import com.example.ucp2.repositori.RepositoryAuth
 import com.example.ucp2.repositori.RepositoryDataHewan
@@ -38,7 +39,7 @@ class DetailViewModel(
             when (val hasil = repoHewan.getById(id)) {
                 is HasilApi.Sukses -> uiState = uiState.copy(
                     isLoading = false,
-                    hewan = hasil.data.data
+                    hewan = hasil.data.data?.dekode()
                 )
                 is HasilApi.Gagal -> tanganiGagal(hasil)
             }

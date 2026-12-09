@@ -59,7 +59,35 @@
     <string name="hint_nama">Contoh: Kambing Hitam</string>
     <string name="hint_jenis">Contoh: Kambing</string>
     <string name="hint_harga">Contoh: 45000000</string>
-    <string name="hint_tanggal">Pilih tanggal (opsional)</string>
     <string name="msg_harga_invalid">Harga harus berupa angka</string>
     <string name="btn_pilih_tanggal">Pilih</string>
+
+    <string name="err_email_kosong">Email tidak boleh kosong</string>
+    <string name="err_email_format">Format email tidak valid</string>
+    <string name="err_password_kosong">Password tidak boleh kosong</string>
+    <string name="err_password_pendek">Password minimal 8 karakter</string>
+    <string name="err_username_kosong">Username tidak boleh kosong</string>
+    <string name="err_username_pendek">Username minimal 3 karakter</string>
+    <string name="err_username_spasi">Username tidak boleh mengandung spasi</string>
+    <string name="err_nama_kosong">Nama tidak boleh kosong</string>
+    <string name="err_nama_panjang">Nama maksimal 255 karakter</string>
+    <string name="err_jenis_kosong">Jenis tidak boleh kosong</string>
+    <string name="err_jenis_panjang">Jenis maksimal 255 karakter</string>
+    <string name="err_harga_kosong">Harga tidak boleh kosong</string>
+    <string name="err_harga_nol">Harga harus lebih dari 0</string>
+    <string name="err_harga_besar">Harga terlalu besar</string>
+    <string name="err_tanggal_masa_depan">Tanggal lahir tidak boleh di masa depan</string>
+    <string name="err_tanggal_kosong">Tanggal lahir wajib diisi</string>
+    <string name="hint_tanggal">Pilih tanggal</string>
+
+    <string name="err_nama_tanpa_huruf">Nama harus mengandung huruf, tidak boleh hanya angka</string>
+    <string name="err_jenis_tanpa_huruf">Jenis harus mengandung huruf, tidak boleh hanya angka atau simbol</string>
+    <string name="err_harga_minimal">Harga minimal Rp200.000</string>
+    <string name="err_tanggal_terlalu_lama">Tanggal lahir maksimal 20 tahun lalu</string>
+    <string name="err_username_format">Username hanya boleh huruf kecil (a-z), angka (0-9), titik (.), dan garis bawah (_), tanpa spasi</string>
+    <string name="alert_title">Data belum valid</string>
+    <string name="alert_message">Periksa kembali isian, lalu coba lagi.</string>
+    <string name="btn_ok">OK</string>
+    <string name="err_nama_pendek">Nama hewan terlalu pendek</string>
+    <string name="err_nama_karakter">Format nama hewan tidak valid!</string>
 </resources>

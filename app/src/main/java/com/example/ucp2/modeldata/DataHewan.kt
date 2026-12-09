@@ -30,3 +30,21 @@ data class HewanRequest(
     val harga: Int,
     val status: String
 )
+
+fun String.dekodeHtml(): String = this
+    .replace("&lt;", "<")
+    .replace("&gt;", ">")
+    .replace("&quot;", "\"")
+    .replace("&#x27;", "'")
+    .replace("&#x2F;", "/")
+    .replace("&#x5C;", "\\")
+    .replace("&#96;", "`")
+    .replace("&amp;", "&") // wajib paling akhir
+
+fun Hewan.dekode() = copy(nama = nama.dekodeHtml(), jenis = jenis.dekodeHtml())
+
+@Serializable
+data class PesanResponse(
+    val success: Boolean = false,
+    val message: String? = null
+)

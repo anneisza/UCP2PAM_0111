@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ucp2.modeldata.HewanRequest
+import com.example.ucp2.modeldata.dekodeHtml
 import com.example.ucp2.repositori.HasilApi
 import com.example.ucp2.repositori.RepositoryAuth
 import com.example.ucp2.repositori.RepositoryDataHewan
@@ -16,11 +17,11 @@ import kotlinx.coroutines.launch
 data class EditUiState(
     val form: FormHewanState = FormHewanState(),
     val isLoading: Boolean = false,
-    val fieldKosong: Boolean = false,
-    val hargaInvalid: Boolean = false,
+    val errors: FormHewanError = FormHewanError(),
     val error: String? = null,
     val berhasil: Boolean = false,
-    val sesiHabis: Boolean = false
+    val sesiHabis: Boolean = false,
+    val alertValidasi: Boolean = false,
 )
 
 class EditViewModel(
@@ -49,8 +50,8 @@ class EditViewModel(
                         uiState.copy(
                             isLoading = false,
                             form = FormHewanState(
-                                nama = h.nama,
-                                jenis = h.jenis,
+                                nama = h.nama.dekodeHtml(),
+                                jenis = h.jenis.dekodeHtml(),
                                 tanggalLahir = h.tanggalLahir.orEmpty(),
                                 harga = h.harga.toString(),
                                 status = h.status
@@ -64,31 +65,24 @@ class EditViewModel(
     }
 
     fun onFormChange(form: FormHewanState) {
-        uiState = uiState.copy(
-            form = form,
-            fieldKosong = false,
-            hargaInvalid = false,
-            error = null
-        )
+        val s = uiState
+        uiState = s.copy(form = form, errors = s.errors.bersihkan(s.form, form), error = null)
     }
 
     fun simpan() {
         val f = uiState.form
-        if (f.nama.isBlank() || f.jenis.isBlank() || f.harga.isBlank()) {
-            uiState = uiState.copy(fieldKosong = true)
+        val err = Validasi.form(f)
+        if (err.adaError) {
+            uiState = uiState.copy(errors = err, alertValidasi = true)
             return
         }
-        val harga = f.harga.toIntOrNull()
-        if (harga == null) {
-            uiState = uiState.copy(hargaInvalid = true)
-            return
-        }
+        val harga = f.harga.toInt()
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, error = null)
             val req = HewanRequest(
                 nama = f.nama.trim(),
                 jenis = f.jenis.trim(),
-                tanggalLahir = f.tanggalLahir.ifBlank { null },
+                tanggalLahir = f.tanggalLahir,
                 harga = harga,
                 status = f.status
             )
@@ -106,5 +100,8 @@ class EditViewModel(
         } else {
             uiState = uiState.copy(isLoading = false, error = hasil.pesan)
         }
+    }
+    fun tutupAlert() {
+        uiState = uiState.copy(alertValidasi = false)
     }
 }
